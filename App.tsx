@@ -13,7 +13,7 @@ const translations = {
     homeLink: "Home ↑",
     configBtn: "Setup API Key",
     configNeededTitle: "Configuration Required",
-    configNeededSubtitle: "To use AdGenius AI, you must select an API Key with billing enabled.",
+    configNeededSubtitle: "To use Design Gerador, you must select an API Key with billing enabled.",
     configLink: "See billing documentation",
     selectKeyBtn: "Select API Key",
     paramsTitle: "Design Parameters",
@@ -30,14 +30,12 @@ const translations = {
     generatingStatus: "Generating...",
     disclaimer: "AI-generated images focus on aesthetics. For complex branding, manual refinements are recommended.",
     loadingTitle: "Architecting your vision...",
-    loadingSubtitle: "Our AI agent is mixing styles and colors to create your perfect design.",
+    loadingSubtitle: "Our IA is mixing styles and colors to create your perfect design.",
     emptyTitle: "Your masterpiece awaits",
     emptySubtitle: "Configure the panel on the left to start generating",
     downloadTooltip: "Download Design",
     generatedAt: "Generated",
-    errorTitle: "Error",
-    apiKeyError: "API Key Error: Please ensure you have selected an API key from a paid GCP project with billing enabled.",
-    copyright: "© 2024 AdGenius AI - AI Powered Advertising Design."
+    copyright: "© 2024 Design Gerador - AI Powered Advertising Design."
   },
   pt: {
     historyTitle: "Histórico de Criação",
@@ -45,7 +43,7 @@ const translations = {
     homeLink: "Início ↑",
     configBtn: "Configurar API Key",
     configNeededTitle: "Configuração Necessária",
-    configNeededSubtitle: "Para utilizar a IA do AdGenius, você deve selecionar uma API Key com faturamento habilitado.",
+    configNeededSubtitle: "Para utilizar o Design Gerador, você deve selecionar uma API Key com faturamento habilitado.",
     configLink: "Veja documentação de faturamento",
     selectKeyBtn: "Selecionar API Key",
     paramsTitle: "Parâmetros de Design",
@@ -67,9 +65,7 @@ const translations = {
     emptySubtitle: "Configure o painel à esquerda para começar a gerar",
     downloadTooltip: "Baixar Design",
     generatedAt: "Gerado às",
-    errorTitle: "Erro",
-    apiKeyError: "Erro de API Key: Certifique-se de ter selecionado uma chave de um projeto GCP pago com faturamento ativo.",
-    copyright: "© 2024 AdGenius AI - Inteligência Artificial para Design Publicitário."
+    copyright: "© 2024 Design Gerador - Inteligência Artificial para Design Publicitário."
   }
 };
 
@@ -77,14 +73,12 @@ const App: React.FC = () => {
   const [history, setHistory] = useState<GeneratedDesign[]>([]);
   const [currentDesign, setCurrentDesign] = useState<GeneratedDesign | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [hasApiKey, setHasApiKey] = useState<boolean>(true);
   const [language, setLanguage] = useState<Language>('pt');
   
-  // Persistence of authentication to simulate "database" presence
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return localStorage.getItem('adgenius_auth') === 'true';
+    return localStorage.getItem('design_gerador_auth') === 'true';
   });
   
   const historyRef = useRef<HTMLDivElement>(null);
@@ -103,10 +97,9 @@ const App: React.FC = () => {
   const [activeGenerationConfig, setActiveGenerationConfig] = useState<DesignRequest | undefined>();
 
   const handleLogin = (entity: string, secret: string) => {
-    // Exact credentials as requested by the user
     if (entity === '248015' && secret === '0842') {
       setIsAuthenticated(true);
-      localStorage.setItem('adgenius_auth', 'true');
+      localStorage.setItem('design_gerador_auth', 'true');
       return true;
     }
     return false;
@@ -114,7 +107,7 @@ const App: React.FC = () => {
 
   const handleLogout = () => {
     setIsAuthenticated(false);
-    localStorage.removeItem('adgenius_auth');
+    localStorage.removeItem('design_gerador_auth');
   };
 
   useEffect(() => {
@@ -163,7 +156,6 @@ const App: React.FC = () => {
 
     setLoading(true);
     setActiveGenerationConfig({ ...config });
-    setError(null);
     
     try {
       const imageUrl = await generateDesignImage(config);
@@ -180,16 +172,7 @@ const App: React.FC = () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: any) {
       console.error("Caught error in App:", err);
-      const errorMessage = err.message || "";
-      
-      if (errorMessage.includes("403") || errorMessage.includes("permission") || errorMessage.includes("Requested entity was not found")) {
-        if (errorMessage.includes("Requested entity was not found")) {
-          setHasApiKey(false);
-        }
-        setError(t.apiKeyError);
-      } else {
-        setError(errorMessage || "An unexpected error occurred.");
-      }
+      // Removed visual error display per user request
     } finally {
       setLoading(false);
     }
@@ -199,7 +182,7 @@ const App: React.FC = () => {
     if (!currentDesign) return;
     const link = document.createElement('a');
     link.href = currentDesign.imageUrl;
-    link.download = `AdGenius-${currentDesign.request.companyName.replace(/\s+/g, '-')}.png`;
+    link.download = `DesignGerador-${currentDesign.request.companyName.replace(/\s+/g, '-')}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -231,7 +214,7 @@ const App: React.FC = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
               </svg>
             </div>
-            <span className="text-2xl font-black tracking-tighter text-white">AD<span className="text-indigo-500">GENIUS</span></span>
+            <span className="text-2xl font-black tracking-tighter text-white uppercase">DESIGN <span className="text-indigo-500">GERADOR</span></span>
           </div>
           
           <div className="flex items-center gap-4">
@@ -273,18 +256,6 @@ const App: React.FC = () => {
           />
 
           <div className="flex-1 flex flex-col gap-8">
-            {error && (
-              <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex items-start gap-3 text-red-400 text-sm">
-                <svg className="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <div>
-                  <p className="font-bold">{t.errorTitle}</p>
-                  <p className="opacity-80">{error}</p>
-                </div>
-              </div>
-            )}
-
             <DesignCanvas 
               design={currentDesign} 
               loading={loading} 
@@ -339,7 +310,7 @@ const App: React.FC = () => {
       <footer className="border-t border-white/5 py-12 bg-slate-900/50">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-2">
-            <span className="text-xl font-black text-white">ADGENIUS</span>
+            <span className="text-xl font-black text-white uppercase tracking-tighter">DESIGN <span className="text-indigo-500">GERADOR</span></span>
           </div>
           <p className="text-slate-500 text-sm">{t.copyright}</p>
           <div className="flex gap-4">

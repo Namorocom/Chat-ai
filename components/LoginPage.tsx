@@ -34,9 +34,9 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, t }) => {
             </svg>
           </div>
           <h1 className="text-3xl font-black tracking-tighter text-white uppercase">
-            AD<span className="text-indigo-500">GENIUS</span>
+            DESIGN <span className="text-indigo-500">GERADOR</span>
           </h1>
-          <p className="text-slate-400 mt-2 text-sm">Acesso Restrito ao Laboratório de IA</p>
+          <p className="text-slate-400 mt-2 text-sm uppercase tracking-widest font-bold opacity-60">Acesso ao Sistema</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -66,7 +66,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, t }) => {
 
           {error && (
             <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-xs text-center animate-shake">
-              Credenciais inválidas. Verifique os dados.
+              Credenciais inválidas.
             </div>
           )}
 
@@ -74,7 +74,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, t }) => {
             type="submit"
             className="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black rounded-xl shadow-xl shadow-indigo-600/20 transition-all hover:scale-[1.02] active:scale-[0.98] uppercase tracking-widest"
           >
-            Entrar no Sistema
+            Entrar
           </button>
         </form>
 
